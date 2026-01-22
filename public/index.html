@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Manajemen Keuangan</title>
+    <link rel="stylesheet" href="/public/css/style.css" />
+  </head>
+  <body>
+    <!-- Auth Container -->
+    <div class="auth-container" id="authContainer">
+      <h1>Sistem Manajemen Keuangan</h1>
+
+      <div id="loginForm">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="email@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Password" />
+        </div>
+        <button onclick="login()" style="width: 100%; margin-bottom: 10px">
+          Login
+        </button>
+        <button
+          onclick="showRegister()"
+          class="btn-secondary"
+          style="width: 100%"
+        >
+          Daftar
+        </button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <h2>Daftar</h2>
+        <div class="form-group">
+          <label>Nama</label>
+          <input type="text" id="registerNama" placeholder="Nama Lengkap" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            id="registerEmail"
+            placeholder="email@example.com"
+          />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="registerPassword" placeholder="Password" />
+        </div>
+        <button onclick="register()" style="width: 100%; margin-bottom: 10px">
+          Daftar
+        </button>
+        <button onclick="showLogin()" class="btn-secondary" style="width: 100%">
+          Kembali ke Login
+        </button>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container main-app" id="mainApp">
+      <div class="user-info">
+        <div>
+          <strong id="userName"></strong>
+          <br />
+          <small id="userEmail"></small>
+        </div>
+        <button onclick="logout()" class="btn-danger">Logout</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('dashboard')">
+          Dashboard
+        </button>
+        <button class="tab" onclick="switchTab('kategori')">Kategori</button>
+        <button class="tab" onclick="switchTab('laporan')">Laporan</button>
+        <button class="tab" onclick="switchTab('pengeluaran')">
+          Pengeluaran
+        </button>
+      </div>
+
+      <!-- Dashboard Tab -->
+      <div class="tab-content active" id="dashboardTab">
+        <h2>Dashboard</h2>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <!-- Kategori Tab -->
+      <div class="tab-content" id="kategoriTab">
+        <h2>Kelola Kategori</h2>
+        <div class="form-inline">
+          <div class="form-group">
+            <label>Nama Kategori</label>
+            <input
+              type="text"
+              id="kategoriNama"
+              placeholder="Misal: Makanan, Transport"
+            />
+          </div>
+          <div class="form-group">
+            <label>Deskripsi</label>
+            <input
+              type="text"
+              id="kategoriDeskripsi"
+              placeholder="Deskripsi opsional"
+            />
+          </div>
+          <button onclick="tambahKategori()">Tambah</button>
+        </div>
+        <div id="kategoriList"></div>
+      </div>
+
+      <!-- Laporan Tab -->
+      <div class="tab-content" id="laporanTab">
+        <h2>Kelola Laporan</h2>
+        <div class="form-inline">
+          <div class="form-group">
+            <label>Periode Awal</label>
+            <input
+              type="text"
+              id="laporanPeriodeAwal"
+              placeholder="Januari 2025"
+            />
+          </div>
+          <div class="form-group">
+            <label>Periode Akhir</label>
+            <input type="date" id="laporanPeriodeAkhir" />
+          </div>
+          <button onclick="tambahLaporan()">Buat Laporan</button>
+        </div>
+        <div id="laporanList"></div>
+      </div>
+
+      <!-- Pengeluaran Tab -->
+      <div class="tab-content" id="pengeluaranTab">
+        <h2>Kelola Pengeluaran</h2>
+        <div class="form-group">
+          <label>Pilih Laporan</label>
+          <select id="pengeluaranLaporan" onchange="loadPengeluaran()"></select>
+        </div>
+        <div class="form-inline">
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="pengeluaranKategori"></select>
+          </div>
+          <div class="form-group">
+            <label>Jumlah (Rp)</label>
+            <input type="number" id="pengeluaranJumlah" placeholder="50000" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="date" id="pengeluaranTanggal" />
+          </div>
+          <button onclick="tambahPengeluaran()">Tambah</button>
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <input
+            type="text"
+            id="pengeluaranKeterangan"
+            placeholder="Keterangan opsional"
+          />
+        </div>
+        <div id="pengeluaranList"></div>
+      </div>
+    </div>
+
+    <script src="/public/js/app.js"></script>
+  </body>
+</html>
